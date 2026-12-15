@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb",
       "source": {
-        "revision": "52b9dd585cb0925a8bffe3e10c2f4bba0d2f9244",
+        "revision": "8eeb1cc469657732ea5721f5358f77b584995f60",
         "path": "README.md",
-        "sha256": "7af2b01526645555de50d076bcd89b1a8c21e1e625533e7aa3ffaea12042be56",
+        "sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281",
         "authors": [
           "Roger B. Eggleton",
           "John L. Selfridge",
