@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-123558-CAD4-ErdosDivergenceOfZeroSeedGreedyOffsetReciprocals",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb",
+      "source": {
+        "revision": "52b9dd585cb0925a8bffe3e10c2f4bba0d2f9244",
+        "path": "README.md",
+        "sha256": "7af2b01526645555de50d076bcd89b1a8c21e1e625533e7aa3ffaea12042be56",
+        "authors": [
+          "Roger B. Eggleton",
+          "John L. Selfridge",
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 64 (PDF p. 22), equation (9) and the next sentence, beginning “We conjecture”. Finite statement in the main question of Bloom’s Erdős Problem 460.",
+        "prior_credit": "The paper attributes the question to joint work with Eggleton and Selfridge. Bloom’s index supplies the explicit finite formulation. The cited Lean declaration records the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer. Put $a_0=0$ and force $a_1=1$. For $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$ satisfying $\\gcd(n-a_k,n-a_i)=1$ for every $0\\le i<k$. Stop when no such offset exists. Write $A(n)$ for the selected positive offsets strictly below $n$.\n\nDoes $g(n)$ tend to $+\\infty$ as $n\\to\\infty$, where $g(n)=\\sum_{a\\in A(n)}1/a$?",
+          "title": "Erdős Problem 460 on reciprocal sums of greedy offsets with zero included in the coprimality test",
+          "value": "This specifies the finite reciprocal sum and keeps the initial comparison with the shift from zero."
+        },
+        "zh": {
+          "statement": "取正整数 $n$。置 $a_0=0$，并预先选定 $a_1=1$。对 $k\\ge 2$，在满足 $a_{k-1}<a_k<n$ 的整数中选最小的 $a_k$，要求对所有 $0\\le i<k$ 都有 $\\gcd(n-a_k,n-a_i)=1$。若没有符合条件的偏移量，选取结束。记 $A(n)$ 为所选的、严格小于 $n$ 的正偏移量集合。\n\n令 $g(n)=\\sum_{a\\in A(n)}1/a$。当 $n\\to\\infty$ 时，$g(n)$ 是否趋于 $+\\infty$？",
+          "title": "Erdős 第 460 题中计入零偏移互素约束的贪心偏移量倒数和发散猜想",
+          "value": "固定有限倒数和，并保留与零偏移对应差值的初始互素约束。"
+        }
+      }
+    }
+  }
 }
