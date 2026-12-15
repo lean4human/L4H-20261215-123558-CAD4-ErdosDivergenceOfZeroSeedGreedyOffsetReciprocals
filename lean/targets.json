@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb",
-      "source": {
-        "revision": "8eeb1cc469657732ea5721f5358f77b584995f60",
-        "path": "README.md",
-        "sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281",
-        "authors": [
-          "Roger B. Eggleton",
-          "John L. Selfridge",
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 64 (PDF p. 22), equation (9) and the next sentence, beginning “We conjecture”. Finite statement in the main question of Bloom’s Erdős Problem 460.",
-        "prior_credit": "The paper attributes the question to joint work with Eggleton and Selfridge. Bloom’s index supplies the explicit finite formulation. The cited Lean declaration records the question."
-      },
       "reading": {
         "en": {
           "statement": "Let $n$ be a positive integer. Put $a_0=0$ and force $a_1=1$. For $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$ satisfying $\\gcd(n-a_k,n-a_i)=1$ for every $0\\le i<k$. Stop when no such offset exists. Write $A(n)$ for the selected positive offsets strictly below $n$.\n\nDoes $g(n)$ tend to $+\\infty$ as $n\\to\\infty$, where $g(n)=\\sum_{a\\in A(n)}1/a$?",
@@ -37,7 +23,45 @@
           "title": "Erdős 第 460 题中计入零偏移互素约束的贪心偏移量倒数和发散猜想",
           "value": "固定有限倒数和，并保留与零偏移对应差值的初始互素约束。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第 12 行在 n=1、0 时只取零层并过滤为空，空和为 0。这两个点可同时通过把自然数尾段下界提高到 2 排除。n≥2 时 a=n−1 必入选，若其大于 1 则差值 1 通过每一项互素比较。a=n 及以上超出扫描。",
+        "correspondence": {
+          "conclusion": "对每个实数 B，存在自然数 N₀，使所有 n≥N₀ 均有 g(n)≥B。这也等价于最终 g(n)>B，因为可将给定下界换成 B+1。",
+          "correspondence": "对扫描位置归纳，已选集正是截至该位置的贪心前缀。每遇到首个合格候选即插入。所有候选耗尽后的过滤对应双语陈述中的 A(n)。英稿第 5、7、15 行及中文第 33、35、39 行的数学内容一致。",
+          "definitions": "递归保留截至当前偏移已选的 Finset，按 1 至 n−1 顺次扫描。0 留在前缀内供比较。过滤后的集合对应 A(n)，对其中自然数偏移取实数倒数。",
+          "hypotheses": "冻结稿规定 n≥1。有限扫描只有在 n≥2 时才到达并直接纳入预定的 1。每个后续候选 a 接受逐一比较，且满足 1≤b<a<n 或 b=0<a<n，因此两个自然数差都对应正整数差。",
+          "reviewer": "site-review-7b8Dh77pJo-NGdL__2yVpgBj1fqTnid70V6M018RfFE",
+          "scope": "审核对象为 Bloom E460 当前主问中沿用 1977 年零偏移规则的有限倒数总和。1977 年第 64 页式（9）未写明历史截止点，明确的严格后继和有限截止依据为 Bloom E460 主问。",
+          "source_statement": "1977 年刊本第 64 页给出两个初值、对 0≤i<k 的互素条件、式（9）从 i=1 起的倒数和及其发散猜想。Bloom E460 主问明写下一项严格大于前项及求和范围 0<aᵢ<n。"
+        },
+        "dependencies": "冻结命题依赖 Mathlib 的 Finset、Nat.Coprime、实数运算及 Filter.Tendsto 和三个本地辅助定义。固定 Formal Conjectures 的 Erdos460.erdos_460.parts.i 提供 totalSum true 的独立声明对照。",
+        "domains": "Lean 的 n、a、b 为自然数。扫描第 a 层时有 0≤b<a<n，于是 n−a 和 n−b 均为正，Nat.Coprime 比较与稿件的整数差最大公约数一致。分母转为实数，和及发散下界也为实数。",
+        "evidence": {
+          "audit_sha256": "32d49d80262baa98927c33de88f9a98b0b7a5ba36611e74ad891e3435a8b8d46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "36980b9f2463b4bde972f98ce6809add0233afc3b6b88e27cd2eaafce197523b"
+        },
+        "nonvacuity": "n≥2 时至少选入 1。取 n=6 时得到 {1,5}，g(6)=6/5，说明筛选确实作用于候选。极限在自然数的无界尾段上取值。",
+        "preparer": "site-publication-8eeb1cc469657732ea5721f5358f77b584995f60",
+        "reviewer": "site-review-7b8Dh77pJo-NGdL__2yVpgBj1fqTnid70V6M018RfFE",
+        "source_sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281",
+        "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb"
+      },
+      "source": {
+        "authors": [
+          "Roger B. Eggleton",
+          "John L. Selfridge",
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 64 (PDF p. 22), equation (9) and the next sentence, beginning “We conjecture”. Finite statement in the main question of Bloom’s Erdős Problem 460.",
+        "path": "README.md",
+        "prior_credit": "The paper attributes the question to joint work with Eggleton and Selfridge. Bloom’s index supplies the explicit finite formulation. The cited Lean declaration records the question.",
+        "revision": "8eeb1cc469657732ea5721f5358f77b584995f60",
+        "sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281"
+      },
+      "state": "ready",
+      "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb"
     }
   }
 }
