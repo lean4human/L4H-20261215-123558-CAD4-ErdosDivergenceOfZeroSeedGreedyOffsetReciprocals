@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer.",
+      "id": "positive-index",
+      "lean_fragment": "private noncomputable def erdos460Sum (n : ℕ) : ℝ := by\n  classical\n  exact Finset.sum (erdos460Selected n) (fun a => (1 : ℝ) / (a : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto erdos460Sum Filter.atTop Filter.atTop",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $a_0=0$",
+      "id": "initial-zero",
+      "lean_fragment": "private def erdos460GreedyPrefix (includeZero : Bool) (n : ℕ) : ℕ → Finset ℕ\n  | 0 => if includeZero then {0} else ∅\n  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "并预先选定 $a_1=1$。",
+      "id": "prescribed-one",
+      "lean_fragment": "  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$",
+      "id": "least-strict-successor",
+      "lean_fragment": "  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "要求对所有 $0\\le i<k$ 都有 $\\gcd(n-a_k,n-a_i)=1$。",
+      "id": "coprime-with-every-prior-offset",
+      "lean_fragment": "private def erdos460GreedyPrefix (includeZero : Bool) (n : ℕ) : ℕ → Finset ℕ\n  | 0 => if includeZero then {0} else ∅\n  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "若没有符合条件的偏移量，选取结束。记 $A(n)$ 为所选的、严格小于 $n$ 的正偏移量集合。",
+      "id": "finite-positive-set",
+      "lean_fragment": "  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When $n=1$, the selected set is empty.",
+      "id": "empty-boundary",
+      "lean_fragment": "private def erdos460GreedyPrefix (includeZero : Bool) (n : ℕ) : ℕ → Finset ℕ\n  | 0 => if includeZero then {0} else ∅\n  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $g(n)=\\sum_{a\\in A(n)}1/a$。",
+      "id": "real-reciprocal-sum",
+      "lean_fragment": "private def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)\n\nprivate noncomputable def erdos460Sum (n : ℕ) : ℝ := by\n  classical\n  exact Finset.sum (erdos460Selected n) (fun a => (1 : ℝ) / (a : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $g(n)$ tend to $+\\infty$ as $n\\to\\infty$",
+      "id": "tends-to-positive-infinity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Filter.Tendsto erdos460Sum Filter.atTop Filter.atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8eeb1cc469657732ea5721f5358f77b584995f60",
+  "reading": {
+    "en": {
+      "contribution": "The Lean declaration records the finite sum as an atTop limit. It keeps offset zero in the coprimality tests and sums reciprocals over the selected positive offsets below n.",
+      "credit": "Paul Erdős presents the conjecture as joint work with Roger B. Eggleton and John L. Selfridge in his 1977 paper, p. 64, equation (9). Thomas F. Bloom’s Erdős Problems index gives the explicit finite formulation.",
+      "motivation": "Successive offsets are chosen by coprimality tests on the differences from n. The finite reciprocal sum asks whether these choices accumulate enough mass to exceed every fixed real bound for all sufficiently large n.",
+      "statement": "Let $n$ be a positive integer. Put $a_0=0$ and force $a_1=1$. For $k\\ge 2$, choose the least integer $a_k$ with $a_{k-1}<a_k<n$ satisfying $\\gcd(n-a_k,n-a_i)=1$ for every $0\\le i<k$. Stop when no such offset exists. Write $A(n)$ for the selected positive offsets strictly below $n$.\n\nDoes $g(n)$ tend to $+\\infty$ as $n\\to\\infty$, where $g(n)=\\sum_{a\\in A(n)}1/a$?",
+      "title": "Erdős Problem 460 on reciprocal sums of greedy offsets with zero included in the coprimality test"
+    },
+    "zh": {
+      "contribution": "Lean 声明用趋于正无穷的极限表述这道有限求和问题。零偏移参与互素检查，求和遍及选出的、严格小于 n 的正偏移。",
+      "credit": "Paul Erdős 在 1977 年论文第 64 页式（9）将猜想归于他与 Roger B. Eggleton、John L. Selfridge 的共同工作。Thomas F. Bloom 主编的题索引给出了明确的有限定式。",
+      "motivation": "每一步根据与 n 的差值是否互素来选偏移量。题目问，当 n 充分大时，这些偏移量的倒数和能否超过任意给定的实数界。",
+      "statement": "取正整数 $n$。置 $a_0=0$，并预先选定 $a_1=1$。对 $k\\ge 2$，在满足 $a_{k-1}<a_k<n$ 的整数中选最小的 $a_k$，要求对所有 $0\\le i<k$ 都有 $\\gcd(n-a_k,n-a_i)=1$。若没有符合条件的偏移量，选取结束。记 $A(n)$ 为所选的、严格小于 $n$ 的正偏移量集合。\n\n令 $g(n)=\\sum_{a\\in A(n)}1/a$。当 $n\\to\\infty$ 时，$g(n)$ 是否趋于 $+\\infty$？",
+      "title": "Erdős 第 460 题中计入零偏移互素约束的贪心偏移量倒数和发散猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-123558-CAD4-ErdosDivergenceOfZeroSeedGreedyOffsetReciprocals",
+  "review_scope": {
+    "boundary_cases": "第 12 行在 n=1、0 时只取零层并过滤为空，空和为 0。这两个点可同时通过把自然数尾段下界提高到 2 排除。n≥2 时 a=n−1 必入选，若其大于 1 则差值 1 通过每一项互素比较。a=n 及以上超出扫描。",
+    "correspondence": {
+      "conclusion": "对每个实数 B，存在自然数 N₀，使所有 n≥N₀ 均有 g(n)≥B。这也等价于最终 g(n)>B，因为可将给定下界换成 B+1。",
+      "correspondence": "对扫描位置归纳，已选集正是截至该位置的贪心前缀。每遇到首个合格候选即插入。所有候选耗尽后的过滤对应双语陈述中的 A(n)。英稿第 5、7、15 行及中文第 33、35、39 行的数学内容一致。",
+      "definitions": "递归保留截至当前偏移已选的 Finset，按 1 至 n−1 顺次扫描。0 留在前缀内供比较。过滤后的集合对应 A(n)，对其中自然数偏移取实数倒数。",
+      "hypotheses": "冻结稿规定 n≥1。有限扫描只有在 n≥2 时才到达并直接纳入预定的 1。每个后续候选 a 接受逐一比较，且满足 1≤b<a<n 或 b=0<a<n，因此两个自然数差都对应正整数差。",
+      "reviewer": "site-review-7b8Dh77pJo-NGdL__2yVpgBj1fqTnid70V6M018RfFE",
+      "scope": "审核对象为 Bloom E460 当前主问中沿用 1977 年零偏移规则的有限倒数总和。1977 年第 64 页式（9）未写明历史截止点，明确的严格后继和有限截止依据为 Bloom E460 主问。",
+      "source_statement": "1977 年刊本第 64 页给出两个初值、对 0≤i<k 的互素条件、式（9）从 i=1 起的倒数和及其发散猜想。Bloom E460 主问明写下一项严格大于前项及求和范围 0<aᵢ<n。"
+    },
+    "dependencies": "冻结命题依赖 Mathlib 的 Finset、Nat.Coprime、实数运算及 Filter.Tendsto 和三个本地辅助定义。固定 Formal Conjectures 的 Erdos460.erdos_460.parts.i 提供 totalSum true 的独立声明对照。",
+    "domains": "Lean 的 n、a、b 为自然数。扫描第 a 层时有 0≤b<a<n，于是 n−a 和 n−b 均为正，Nat.Coprime 比较与稿件的整数差最大公约数一致。分母转为实数，和及发散下界也为实数。",
+    "nonvacuity": "n≥2 时至少选入 1。取 n=6 时得到 {1,5}，g(6)=6/5，说明筛选确实作用于候选。极限在自然数的无界尾段上取值。",
+    "preparer": "site-publication-8eeb1cc469657732ea5721f5358f77b584995f60",
+    "reviewer": "site-review-7b8Dh77pJo-NGdL__2yVpgBj1fqTnid70V6M018RfFE",
+    "source_sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281",
+    "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roger B. Eggleton",
+      "John L. Selfridge",
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 64 (PDF p. 22), equation (9) and the next sentence, beginning “We conjecture”. Finite statement in the main question of Bloom’s Erdős Problem 460.",
+    "path": "README.md",
+    "prior_credit": "The paper attributes the question to joint work with Eggleton and Selfridge. Bloom’s index supplies the explicit finite formulation. The cited Lean declaration records the question.",
+    "revision": "8eeb1cc469657732ea5721f5358f77b584995f60",
+    "sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281"
+  },
+  "source_digest": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281",
+  "sources": {
+    "README.md": {
+      "sha256": "696c46ab4e6a258060cc932aae29cbf9cd6a9c322ec06cbc3a46d8a588fc6281"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def erdos460GreedyPrefix (includeZero : Bool) (n : ℕ) : ℕ → Finset ℕ\n  | 0 => if includeZero then {0} else ∅\n  | t + 1 =>\n      let selected := erdos460GreedyPrefix includeZero n t\n      if t + 1 = 1 ∨ ∀ b ∈ selected, Nat.Coprime (n - (t + 1)) (n - b)\n      then insert (t + 1) selected\n      else selected\n\nprivate def erdos460Selected (n : ℕ) : Finset ℕ :=\n  (erdos460GreedyPrefix true n (n - 1)).filter (fun a => 0 < a ∧ a < n)\n\nprivate noncomputable def erdos460Sum (n : ℕ) : ℝ := by\n  classical\n  exact Finset.sum (erdos460Selected n) (fun a => (1 : ℝ) / (a : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto erdos460Sum Filter.atTop Filter.atTop\n",
+    "state": "preparing",
+    "target_digest": "ae80bce6fa4f8f73abb310b7857d8dc3dff49c515d548b201af4fdb8e54893fb"
+  },
+  "target_id": "proposition"
+}
